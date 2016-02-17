@@ -1,60 +1,65 @@
 Welcome to the OpenBaychiTX wiki!
-Открытый проект ПО передатчика для LRS Expert второго поколения и Open/Orange LRS. Исходные тексты расположены на https://github.com/baychi/OpenExpertTX
+Open progect for Flytron openLRS M2, Orange LRS, LRS Expert (2nd generation), HawkEye, openLRSngTX ('KHA' or DIY based on ngTX schematics), Izi LRS, ChipLRS. Original progect https://github.com/baychi/OpenExpertTX
 
-Аппаратно поддерживаются модули передатчиков (номер типа - TX_BOARD_TYPE задается в config.h):
+Supported modules (# type - TX_BOARD_TYPE comment/uncomment in config.h):
 
-    Expert Tiny LRS (Atmega168/328, RFM23BP) (тип 1);
-    Open/Orange LRS RX module V2 в режиме TX: (PPM/s.bus на 4-ом канале, кнопка на 2-м. Atmega328, RFM22B) (тип 2);
-    Open/Orange LRS TX module V2 (Atmega328, RFM22B) или V3 (Atmega328, RFM23BP) (тип 3);
-    Open/Orange LRS TX module V2 (Atmega328, RFM22B) или V3 (Atmega328, RFM23BP) доработанные для приема PPM/s.bus через вход ICP1 (тип 23). Подробнее о доработке.;
-    Hawk Eye LRS TX module (Atmega328, RFM23BP) (тип 4);
-    Expert 2G TX Module (Atmega328, RFM22B+PA) (тип 5);
-    Hawk Eye UHF Deluxe (Atmega32u4, USB, RFM23BP) (тип 6).
+Expert Tiny LRS (Atmega168/328, RFM23BP) (type 1);
+Open/Orange LRS RX module V2 в режиме TX: (PPM/s.bus on 4 channel, button on 2-nd. Atmega328, RFM22B) (type 2);
+Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) (type 3);
+Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) modified for recived PPM/s.bus 
+through input ICP1 (type 23). About mod. http://forum.rcdesign.ru/f90/thread341906-20.html#post4942789;
+HawkEyeLRS (KHA, IZI LRS, ChipLRS TX module (Atmega328, RFM23BP) (type 4);
+Expert 2G TX Module (Atmega328, RFM22B+PA) (type 5);
+Hawk Eye UHF Deluxe (Atmega32u4, USB, RFM23BP) (type 6).
 
-PPM и s.bus
+**PPM and SBUS**
 
-Реализовано подключение к передатчикам РУ или ретрансляторам по стандартам:
+Implemented a connection to the RC transmitters or repeaters for standards:
 
-    PPM - стандартный PPM сигнал на 6-12 каналов, с длительностью импульса 1-2 мс;
-    Futaba 750 мкс PPM – до 12 каналов PPM от Futaba с импульсами 0.5-1 мс;
-    s.bus - в обычном (период 14 мс) и HS (период 7 мс режиме).
+-PPM - standart PPM signal for 6-12 channels, with impulse time 1-2 ms;
+-Futaba 750 ms PPM – to 12 channels PPM from Futaba with inpulse  0.5-1 ms;
+-s.bus - usual (time 14 ms) and HS (time 7 ms mode).
 
-Полярность сигналов значения не имеет. Все типы сигналов подаются на общий ICP или INT вход модуля. Тип протокола распознается автоматически в начале работы. При отсутствии корректного входного сигнала передача в эфир не ведется. Реализован режим отключения передачи при появлении флага FailSafe в s.bus протоколе или выхода одного из PPM импульсов за пределы 1000-1999 мкс. Эта функция включается через 4-й регистр меню.
+Singal polarity does not matter. All type of signals supply on  ICP or INT input of module. Protocol recognised automaticly at begining. If input signal not correct,  transmition not begining. Realised mode transmition shutoff if FailSafe flag appeared in s.bus protocol or output one of PPM impulse out of 1000-1999 ms. This mode switch on with 4-th register in menu.
 
-ПРИМЕЧАНИЯ: Лучшим вариантом является работа через s.bus протокол в режиме HS на передатчикам с ICP входом (Expert Tiny/2G, Orange RX или доработанный TX, HawkEye). В этом случае обеспечивается полное отсутствие неопределенности в длительности импульсов (джиттера) и минимальное время доставки. Часть пакетов s.bus принимаемых через INT вход (не модифицированный передатчик Open/Orange TX), будет неизбежно теряться, такой режим работы не рекомендуется. При работе через PPM, неопределенность определения длительности импульса составляет 0.5 мкс для классического PPM и 1 мкс для режима Futaba 750мкс. В дополнении к этому несовпадение шкал кодирования импульсов в протоколе может приводить к максимальной неопределенности в 1 мкс, то есть реальная точность будет немного хуже 10 бит. Время доставки в PPM режиме возрастает на 15-20 мс.
-10/11 бит и передача на лету
+Note: Best way is working with SBUS protocol in HS mode, TX modules with ICP input (KHA, Expert Tiny/2G, HawkEye, IZi LRS, ChipLRS). With this TX modules - NO Jitter! and minimal time fo trasnfer. With Orange433 TX modules - part of s.bus packets (supplied to INT input) will lost, this modules not recomended (UNFORTUNATELY). 
+Using  PPM, jitter about 0.5 us for classic PPM and 1 us for Futaba 750us. In addition mismatch coding scale in protocol could increse jitter for 1 ms it mean the real precision will be lower 10 bit. Delivery time in PPM increased for 15-20ms. 
 
-Протокол кодирования данных от Expert дополнен передачей 10 битых значений для каналов 1-7. Дополнительные биты кодируются в последнем управляющем байте пакета, если не требуется передавать команду установки FailSafe (код 01). Прием и воспроизведение 10 битных данных обеспечивают только приемники из проекта OpenTinyRX (https://github.com/baychi/OpenTinyRX). Прошивки от Expert смогут воспроизвести только 9 бит на первых 8 каналах. В остальном сохраняется полная совместимость протоколов. 11 бит для первых 10-ти каналов, реализуются за счет 11 и 12-го канала. Режим включается через регистр 5. Лучше всего работает в режиме s.bus. Не имеет смысла в режиме Futaba 750 мкс. Реализована передача данных на лету. Отправляемые байты готовятся непосредственно перед их передачей в эфир. Что для старших каналов дает выигрыш в 15-20 мс по времени доставки. Режимы 2/3 (reg5=2 или 3) несовместимы с исходными прошивками от Эксперта. Режим 2 кодирует 10 аналоговых каналов с разрядностью 11 бит в представлении Futaba 880-2160 мкс, что уменьшает количество перекодировок и увеличивает точность представления. В режиме 3 те-же 10 11 битных каналов передаются в эфир в обратном порядке, за счет чего последними уходят каналы РВ и элеронов, обеспечивая дополнительное уменьшение времени отклика. Режим 2 или 3 нужно включать на обоих концах LRS.
-Управление мощностью передачи
+Coding protocol precision: 10 channel - 11 bit! Switch on 5 register in menu. Best implementation SBUS. No sense with Futaba 750 us. Realised data transfer on the fly (sorry my English - i don't know the right translation).  Реализована передача данных на лету. Sending bits prepared directly befor transmition! For main channels it's give benefit 15-20 ms delivery time! Operational mode 2 (reg5=2 in menu) coding 10 analog channels with 11 bit in Futaba scale 880-2160ms, what decreasing quantity of recoding and increase accuraсy. Operational mode 2 (reg5=3 in menu)   same 10 channels 11 bit transmiting in  inverse order, it's mean Elevator and Eleron channels sending last, so it's give additional decreasing response time.  Operational mode 2 or 3 must switch on RX and TX of LRS.
 
-Алгоритм предоставляет возможность управлять выходной мощностью, как через воздействие на регистр мощности модуля RFM, так и через его напряжение питания. Регистр мощности содержит 3 бита (8 возможных значений) Модули типа RFM23BP (1 Вт) при изменении этого регистра от 0 до 7 меняют выходную мощность от 100 мВт до 1 Вт (+/- 1-2 дБ), причем делают это очень нелинейно: код 0 - 100 мВт, код 1 - 200 мВт, 2-500, 3-700, 4-750, 5 -800, 6-900, 7- 1000 мВт. Фактически актуальными являются значения 0,1,2 и 7. При изменении напряжения питания модуля RFM23BP от 3.3 В до 5.5 В, выходная мощность меняется в среднем в 2 раза 450 - 1200 мВт. Модули типа RFM22B/RFM23B через регистр мощности обеспечивают достаточно линейный диапазон регулировки мощности в 20 дБ (от 1 до 100 мВт у RFM22B и от 0.2 до 20 мВт у RFM23B) со средним шагом в 3 дБ (подробности см. в даташитах). Управление мощности за счет питания в них практически невозможно.
+Power control.
+   RFM23BP (1 W) can change emitting Power from 100 mW to  1 W (+/- 1-2 dB), emitting Power changing not lenear: code 0 - 100 mW, code 1 - 200 mW, 2-500, 3-700, 4-750, 5 -800, 6-900, 7- 1000 mW. So please use code  0,1,2 or 7.
+   If you flight not so far, you don'n need to use full Power transmitting. 200mW enought for 1000-3000 meters (with good antennas). It save your battery and increase flight time. If you flight far away (3000 and more meters) you can increace emitting Power to 500mW, 700mW or 1000 mW through one of channels (for example CH13 with SBUS!!!).
+You can choose 3 fixed power level (for example: 100mW, 500mW and 1000mW) see below.
+ 
+   Register 19 (in menu) you have to choose number of Channel wich swithing power level. You can choose any channel from 1 to 13 (CH13 only with SBUS)!!! Very useful to use CH13 (R19=13) and 3 position switch on your Transmitter!  
+Changing in menu registers 20 - 22 (from 0 to 7) you changing emitting Power level.
 
-Воздействие на регистр мощности осуществляется непосредственно значениями, заданными в регистрах 20 - 22 (код от 0 до 7). Воздействие на питающее напряжение RFM23BP может быть реализована в схемах типа Hawk Eye, через 11-ю ножку процессора (сигнал VCN). Если надо поднять напряжение в нужный регистр 20-22 добавляют +128 (старший бит=1). Таким образом можно определить 3 фиксированных уровня мощности. Удобнее всего использовать для регулировки 3-х позиционный тумблер передатчика РУ. В регистре 19 задается номер канала (1-13) переключения мощности.
+If R19=0 power level can switch extern 3 position switch (HawkEye or HawkEye JR Delux - MODE pin! Middle pin connect to GND, and other pins - to 24 and 25 leg of Atmega 328. IF R19=14, you can't change power level, power level will be choosed in register R22 (for example R19=14, R22=7 - emitting Power = 1000mW).
 
-При R19=0 мощность можно переключать внешним аппаратным 3-х позиционным тумблером: его средний вывод соединяют с GND, а два крайних - к 24 и 25 или 25 и 26-й ногам микропроцессора. При R19>=14, управление мощностью отключено, а значение регистра мощности определяется регистром 22.
+**Other features!**
 
-Для передатчика Expert 2G в меню появляется дополнительный регистр 23. В оригинальной прошивке от Expert регистры 20,21,22 (допустимые значения 0-255) воздействуют непосредственно на УМ (через ШИМ модуляцию на 9-ом контакте Меги), меняя напряжение на его затворе и тем самым выходную мощность. В данной прошивке, вместо 3-х уникальных для каждой платы констант, используется одна в регистре 23 - она задает напряжение максимальной мощности для УМ, а понижение мощности, как и в остальных платах, делается программным воздействием на регистр мощности RFM. В регистр 23 нужно перенести константу регистра 22 из оригинальной прошивки или подобрать ее так, что-бы в режиме макс. мощности регистров 20-22, на выходе УМ достигалось требуемое значение СВЧ мощности (от 2 до 7 Вт в зависимости от типа УМ и возможностей охлаждения).
-Прочие возможности
+Temperature fine tuning (defolt Desable - register 3). It's for "cool hackers"  :) 
 
-Алгоритм температурной подстройки частоты кварца (можно отключить регистром 3). Позволяет удерживать отклонение частоты передатчика в пределах +/- 2 кГц при изменении температуры среды от -20 до +50 градусов.
+**Realised Flash and ajustments protection**! If FLASH control summ and EEPROM mismatch - transmitter not transmited, you have to Go to Menu.  
 
-Реализована защита FLASH и настроек от разрушения. При несовпадении КС FLASH или EEPROM работа передатчика запрещается (возможен только вход в меню).
+**Debug informing**: channel pulse, processor load and SBUS errors.
 
-При работе может выдаваться отладочная информация: длительности канальных импульсов, статистика загруженности процессора и ошибок кадров s.bus.
+Automatic channels choice (unic link number and hop channels). Push button for 5 second or instruction "rebind" in menu. Transmitter will listerning broadcast and will choose clear (lower noise) channels.
 
-Реализован автоматический выбор каналов (инициализация уникального номер линка и последовательности прыжков). Запускается, если при включении питания нажать и удерживать кнопку свыше 5 сек или по команде "rebind" из меню.
+**Fine broadcast tunning!**
+In MENU send command Fxxx ( xxx - channel number, f.e. F000), transmiitter begining to send continuous 500Hz tone on Fxxx frequency (f.e. F000 - 433000Hz). Use portable radio to see (hear) real transmitter frequency! Then you can adjust  frequency correction using '<' or '>' . Also if input from '0' to '7' you can see (with rower metter) real power level.
+Used watchdog timer WDT. If module hang for 1 sec, WDT restart them.
 
-Реализован режим проверки/подстройки радиомодуля. По команде меню Fxxx (где xxx - номер частотного канала), запускается непрерывное излучение тона 500 Гц на заданной частоте. По частотометру или рации можно определить реальную частоту передачи и с помощью клавиш '<' и '>' подстроить поправку коррекции частоты наиболее точно. Здесь же меняя мощность вводом цифр от '0' до '7' можно на приборах проверить реальный уровень излучения Вашего передатчика.
+**Selfchecking!**
 
-В программе задействован сторожевой таймер (WDT). Если модуль зависает более чем на 1 сек, WDT рестрартует его. В исправном модуле с неискаженной программой рестартов быть не должно.
-Самодиагностика
+In begining module check signature and Firmware Control Summ (CS) in FLASH. If signature does not change, CS must match. If CS not match, and signature (program version) not change - it's mean program corrupted. Module begining continues blinking (fatal error - you have to reflash module)! If program correct, checking CS of settings. If settings faulty, and signature of program new (like it happend at firtst start ), module drop registers (settings) to Defoult and begining autotune (like comand "rebind").
 
-В начале работы проверяется сигнатура и КС программы во FLASH. Если сигнатура не менялась, КС должна совпасть с ранее записанной. Если КС не совпала, а сигнатура (признак версии программы) неизменна, значит программа разрушена. Модуль переходит к непрерывному равномерному миганию индикатора отображая эту фатальную ошибку. При исправной программе, проверяется КС настроек. Если они разрушены, а сигнатура программы новая (как бывает при первом старте), модуль сбрасывает регистры в значения по умолчанию и выполняет автонастройку, как по команде rebind.
-Описание меню
+**MENU**
+Menu using UART. TX module connected to computer with FTDI dongle (like other Orange and HawkEye modules) USB->UART3.3В. For adjustment use terminal program PUTTY. Boud rate 38400, byte 8N1, no handshake, coding TTY. 
+To come to menu push "m" or "M" and press ENTER. Transmition will stop and we come to menu.
 
-Меню реализовано как обычно - через UART. Передатчик подключается к ПК через адаптер USB->UART3.3В. Для общения используется любая терминальная программа. Скорость обмена 38400, формат байт 8N1, без квитирования, кодировка TTY. Вход в меню пока открыт на протяжении всего времени работы. Для входа надо нажать кнопку m или M. Затем подтвердить Enter-ом. При работе меню передача останавливается.
-
-Управление передатчиком сводится к изменению значений регистров. Номера регистров, их значение и краткое описание выводится при каждом обновлении меню. Для изменения регистра необходимо ввести его номер, нажать Enter, затем ввести новое значение (0-255) и еще раз нажать Enter. Для выхода из меню необходимо ввести символ q (или Q) и нажать Enter. Ниже описывается назначение регистров:
+Change register to adjust settings. To change Register value: input number of register and press ENTER, then input register Value and press ENTER (f.e. to change Bind number: input 2 - ENTER, input 25 - ENTER. Bind number will change to 25!). To Qite from Menu press q (or Q) push Enter.
 
     1 - Bind N – уникальный номер привязки. Приемник тоже должен иметь это значение в регистре 1, что-бы отличить свой передатчик от чужого.
     2 - Freq Corr – индивидуальная поправка частоты. Позволяет точно синхронизировать частоты приемников и передатчиков. Обычно лежит в пределах 180-220. Подстройку можно производить по параметру A= выдаваемым приемником, добиваясь близости значения к 0/255. Отклонения частоты свыше 7 или меньше 247 являются нежелательными. При отклонении больше 15 связь будет отсутствовать.
