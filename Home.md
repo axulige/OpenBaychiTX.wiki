@@ -89,38 +89,26 @@ When you put N and press Enter, transmitter listerning broadcast, and show us NO
 
 When you press 'rebind' Enter - TX module scanning broadcast about 7 second (LED lite rof this time). Then TX module find take clear channels and right it to setting! At this time it make new BIND number abd wright it to EEPROM (to settings). At the same time TX count register 2 (individual frequency correction - {you have to understand TX and RX can have different output frequency [it's depend on individual RFM adjustment] TX module and RX module frequency near but could be differnt, register 2 - correct this difference!!!). If correction < 170 or > 230, register 2 drop to 199. If broadcast to Noisee - menu will show you "Error: too noise!" (ushually it not happend), and TX try scanning broadcast again and again.
 
-Команда Fxxx (где xxx - номер частотного канала) позволяет протестировать RFM передатчика в режиме непрерывного излучения на заданной частоте. В качестве тестера может быть использован частотометр , измеритель мощности, спектронанализатор или рация. Команда запускает излучение звукового сигнала частотой 500 Гц на заданной частоте. Изначальный уровень мощности определяется настройками. В процессе передачи (завершается по нажатию клавиши ESC), можно менять уровень сигнала нажатием цифр от '0' до '7' и поправку (регистр 2) клавишами '<' и '>'. Нажатие клавиши 'Enter' запоминает текущую поправку, как константу в регистре 2. При использовании рации, стремитесь к наиболее чистому звуку, при минимальном шаге каналов.
-Индикатор и кнопка
+**Command Fxxx**
+ Fxxx (xxx - number of frequency channel (it's no Trasmitter channels) alow to test transmitte RFM. As tester could be used frequency meter, power meter, В качестве тестера может быть использован частотометр , измеритель мощности, 
+spectroanalyzer (it could be openlrs spectroanalyzer) or radio (433MHz). When you input Fxxx (xxx = 000, 100, 200 or other <256).Transmitter begining send sound on this friquency according with output power level (registers 20-22).  On radio you listerning this sound and correct output frequency by key < or > , when you hear most loud (and clear) sound - it mean you find best RFM frequncy correction (or you can see most bigest peak in Openlrs spectroanalyzer). So press ESC - correction finished. Module remember correction and wright it to register 2!!! 
 
-В большинстве модулей используется единственный индикатор. В нормальном режиме работы (модуль исправен и есть входной протокол) индикатор мигает коротким вспышками с частотой пропорциональной текущей мощности. Отсутствие мигания говорит, что либо нет входного сигнала, либо произошел вход в меню.
+** LED and Buttn**
+If module and proram are OK, LED blinking according with power level ( f.e. register 19=0, register 22=0 - LED blinking 3 times per second; 19=0, 22= 7 - LED blinking 10 times per second!!!). If LED not blinking - module not transmit or you come to MENU.
 
-Равномерное мигание сразу после включения свидетельствует о несовпадении КС программы или настроек в EEPROM. В этом режиме можно только войти в меню и поправить настройки EEPROM.
+Steady LED blinking just after swich ON of transmitter - mean issue of program or settings!!! You must connect to computer and check settings. Or reflash transmitter.
 
-Непрерывное или почти непрерывное свечение индикатора говорит об ошибках обмена с RFMком или ее неисправности.
+Instant LED glow -  errors of exchange of RFM, or RFM dead :( .
 
-При нажатии кнопки во время работы на 0.5 сек и более, текущие положения PPM каналов отправляются приемнику для запоминания, как FailSafe состояние. Индикатор при этом горит, пока кнопка не отпущена.
+Push button for 0,5 seond or more, send Failsafe. LED lithig at this time.
+Push button for 5 second and more (LED lithing instantly) - auto tuning start (TX scaning broadcast, find clear channels, set 8 Hop channels, and set Bind number). If broadcast too noise and transmitter couldn't find 8 clear channels - LED blink 5 times and try scanning again (and again if don't fing clear channels).
 
-Нажатие и удержание кнопки перед включением питания позволяет запустит процедуру автонастройки. Кнопку необходимо удерживать 5 сек, пока индикатор не загорится непрерывно. После отпускания кнопки, будет выполнена процедура автонастройки регистров прыжков и номера линка. Если уровень шумов вокруг передатчика слишком велик и процедура автонастройки не может найти 8-ми чистых каналов, модуль 5 раз мигнет индикатором, а затем повторит сканирование эфира, до тех пор, пока каналы не будут найдены.
-Информация в процессе работы
+**MENU information**
 
-Через UART на скорости 38400 модуль выдает свое состояние. Обновление происходит при изменении состояния. До первого получения данных выдается строчка «Waiting start:». При нормальной работе тип входного протокола «PPMxx», «Fut750u PPMxx» или «SBUS». При потере входного сигнала выдается «Input lost:». Далее следует информация о температуре RFMки «T=xx» и вычисленной по ней поправке «Tc=x».
+Through UART (speed 38400 baud) TX modual send information about his condition. Before getting data you can see "Wating start:". If you press Q (quit) , you will see type of output protocol «PPMxx», «Fut750u PPMxx» или «SBUS».   Then you can see temperatire of RFMк «T=xx» and counted temperature correctoin «Tc=x». 
+If you see  «Input lost:» - it's mean issue beetwin TX module and Transmitter. 
 
-При ошибках в работе RFMки могут выдаваться сообщения «Timeout» - при отсутствии признаков передачи пакета или «RFM lock?» - при неадекватности ее регистра состояния.
+Issue with RFM could show «Timeout» - mean no transmition.
+«RFM lock?» - issue with condition register.
 
-Если в регистре 5 включен режим выдачи дополнительной информации (бит 2=1), через UART выдаются параметры M=ххх и A=xxx – максимальное и среднее время (в мкс) цикла обработки входного протокола. Они позволяют судить о загруженности процессора, особенно в ресурсоемком режиме s.bus. Параметры В=ххх - предельная загрузка входного буфера (текущий объем 180) и E=ххх - количество битых пакетов s.bus, выдаются только в s.bus режиме и позволяют судить о качестве его обработки.
-
-При установленном бите 1 в регистре 5 на экран постоянно выводятся длительности принятых PPM импульсов в микросекундах (от 880 до 2159, середина = 1500). При дополнительно установленном бите 3, вместо длительностей выводятся шестандцетиричные коды импульсов от 0 до 7FF (середина 400). Вес одного бита - 0.5 мкс в режиме Эксперт и 0.625 мкс в режиме Futaba.
-Рекомендации по сборке
-
-Исходники рассчитаны на сборку с помощью среды компилятора arduino версии 1.0.5 или выше. Каталог проекта должен называться OpenTiny_TX. Настройки проекта делаются в config.h. Перед каждой новой компиляцией изменяйте номер подверсии (второе значение) в переменной version (файл config.h). Выберите тип платы передатчика: TX_BOARD_TYPE. Если у Вас передатчик Tiny от Expert (тип 1), установите тип платы "Atmega168 PRO 5V 16 МГц" в меню "Плата" среды arduino. Если передатчик Hawk Eye UHF Deluxe (тип 6) необходимо в меню установить тип платы Arduino Leonardo. В остальных случаях выбирайте "Atmega328 PRO 5V 16 МГц".
-
-Для передатчика Hawk Eye UHF Deluxe (тип 6) можно выбрать канал работы с меню через UART или USB. В config.h в конце настроек для TX_BOARD_TYPE == 6 есть строчка: '#define Terminal Serial1 /* Работа с терминалом через UART. Если отключить - поток пойдет через USB */' По умолчанию вывод идет через порт UART (как на других платах). Если эту строчку закомментарить, вывод меню пойдет через канал USB.
-Примечание по длительностям импульсов (проценты, градусы и микросекунды)
-
-Исторически сложилось, что PWM импульсы передают положение стиков РУ и определяют ход сервомашинок, меняясь в пределах от 1000 до 2000 мкс. В большинстве стандартных РУ нейтрали стика и сервомашинки соответствует импульс длительностью 1500 мкс. За -100% хода стика РУ и поворота качалки стандартной машинки на -45-50 градусов, принята длительность 1100 мкс. За +100% и +45-50 градусов - 1900 мкс (+/- 400 мкс от нейтрали). Максимальное изменение импульсов (1000-2000 мкс) таким образом задает диапазон управления -120% - +120% или -60 до +60 градусов поворота качалки сервопривода.
-
-Заметим, что максимальный диапазон представления импульсов в режиме 0 и 1 (стандартный Эксперт) составляет 988-2012 мкс, что эквивалентно -128% ... +128% хода стиков РУ.
-
-Futaba использует несколько иные длительности и диапазон. За нейтраль принят импульс длительностью 1520 мкс., за -100% - 1100 мкс, а +100% = 1940 мкс. При этом предельное изменение импульсов от Futaba составляет 880-2160 мкс или +/- 640 мкс относительно нейтрали в 1520 мкс. Следовательно минимальной длительности в 880 мкс соответствует - 160% хода стика (до 80 градусов отклонения качалки сервомашинки от нейтрали), а максимальной 2160 - +160% хода стика или +80 градусов. В протоколе s.bus и режиме передачи 2 (R5=2) кодируется именно такое представление длительностей. PPM сигнал Futaba 750 мкс (12 и более каналов), выдаваемый некоторыми передатчикам Futaba в режиме PPM12 имеет в 2 раза меньшие длительности импульсов.
-
-Обратите внимание что контроль состояния FS в режиме ретранслятора, проверяет нахождения всех каналов в пределе 1000-1999 мкс при PPM подключении. И если хоть один канал будет вне этого диапазона, передатчик прекратит передачу (при R4 = 1). В режиме s.bus длительности каналов не проверяются, критерием FS служит соответствующий флаг в пакетах от источника.
+GOOD LUCK
