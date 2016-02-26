@@ -2,7 +2,7 @@
 
 Модули передатчиков:
 
-- Flytron M2/M3 TX / OrangeRX UHF TX (не рекомендуется);
+- Flytron M2/M3 TX; OrangeRX UHF TX (не рекомендуется);
 - Expert 2G, Expert Tiny LRS;
 - KHA OpenlrsngTX, HawkEye TX, Izi LRS, ChipLRS (данные передатчики выполнены по схеме KHA, для входа PPM  используется INT вход микроконтроллера, что обеспечивает наилучший результат при использовании SBUS (минимальные задержку и отсутствие Джиттера);
 
