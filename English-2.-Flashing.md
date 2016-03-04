@@ -1,9 +1,26 @@
+**First of all, Install Google Chrome.**
 
-Connect to the computer as shown in the "Connecting to a computer guide". Find the COM-port associated with the device.
+Download **Openlrs Configurator** https://chrome.google.com/webstore/detail/openlrsng-configurator/focgpgmpinbadijfcdimbdkgnpndjnkl
 
-Open cTn's configurator for Google Chrome (download it here) and select the COM-port from the menu. If you plugged in your USB-serial adapter after starting the configurator, click refresh to update the list of detected COM-ports, or click Disconnect if the configurator has auto-connected. Don’t click on Connect. Click on Start Firmware Flasher.
+Download firmware: 
 
-Select the hardware you are flashing. Note that some receivers can also be flashed with transmitter firmware, allowing them to be used as transmitters with some additional components.
+**TX Module** - https://github.com/baychi/OpenExpertTX
+
+**RX module** - https://github.com/baychi/OpenTinyRX
+
+**Open Configurator.**
+
+Select the COM port from the menu. (Click Disconnect if the Configurator has auto-connected).
+
+Don’t click **Connect**. Click on **Firmware Flasher**.
+
+![](https://github.com/axulige/Pictures/blob/master/Flash1.jpg)
+
+Than click "Module type" and click **LOAD CUSTOM FIRMWARE**
+
+![](https://github.com/axulige/Pictures/blob/master/Flash2.jpg)
+
+
 
 Select whether or not to erase eeprom. It is always recommended to leave this enabled unless you know what you’re doing.
 
