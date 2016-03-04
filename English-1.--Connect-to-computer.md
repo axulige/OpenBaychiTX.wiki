@@ -42,7 +42,18 @@ Connect USB port to computer!
 
 Connect USB-adapter to computer!
 
-Flash!
+After connecton, open Device manager, and find COM port. Computer give the new COM port to every New Device!
+
+![](https://github.com/axulige/Pictures/blob/master/CP210x.COM.Port.png)
+
+If drivers not instaled you will see:
+
+![](https://github.com/axulige/Pictures/blob/master/CP210x.no.COM.jpg)
+
+Install driver!!!
+
+
+
 
 
 
