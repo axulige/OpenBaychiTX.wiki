@@ -1,4 +1,5 @@
 **WARNING**
+***
 
 100mW radio modules are not 5 volt tolerant! Do not connect 5 volt to the module, you will kill radio module. Only connect a dongle that provides 3.3 volt power.
 **Always attach an ANTENNA**
@@ -10,7 +11,7 @@ Just connect, install driver, and flash!
 **Connecting a device without USB (Hawkeye, OrangRX)**
 
 You have to buy USB-adpter (dongle), like this https://github.com/axulige/Pictures/blob/master/USB.jpg
-Byy at EBAY hear: http://www.ebay.com/sch/i.html?_from=R40&_trksid=p2050601.m570.l1313.TR11.TRC2.A0.H0.Xcp2104.TRS1&_nkw=cp2104&_sacat=0 or like this http://www.ebay.com/sch/i.html?_odkw=cp2104&_osacat=0&_from=R40&_trksid=p2045573.m570.l1313.TR11.TRC2.A0.H0.Xftdi.TRS1&_nkw=ftdi&_sacat=0
+Buy at EBAY: http://www.ebay.com/sch/i.html?_from=R40&_trksid=p2050601.m570.l1313.TR11.TRC2.A0.H0.Xcp2104.TRS1&_nkw=cp2104&_sacat=0 or like this http://www.ebay.com/sch/i.html?_odkw=cp2104&_osacat=0&_from=R40&_trksid=p2045573.m570.l1313.TR11.TRC2.A0.H0.Xftdi.TRS1&_nkw=ftdi&_sacat=0
 
 Than install driver.
 
@@ -30,6 +31,18 @@ TX module input to Transmitter, connect USB-adapter to module DTR, TX, RX и GND
 Switch ON Transmitter!
 
 Connect USB port to computer!
+
+**RX MODULE**
+***
+
+
+![](https://github.com/axulige/Pictures/blob/master/RX.UART.jpg)
+
+**Connect DTR, TX, RX, GND and +3.3 VOLT** DO NOT USE +5 pin from USB-adapter (cut it out).
+
+Connect USB-adapter to computer!
+
+Flash!
 
 
 
