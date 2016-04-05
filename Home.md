@@ -84,7 +84,7 @@ https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=YHX43JR3J7X
 
 **В Режиме SBUS прошивка уникальная и не имеет АНАЛОГОВ в МИРЕ !!!**
 
-Baychi Здоровья тебе и долгих лет жизни!!! Ты Гений :) !!!
+Baychi Здоровья тебе и долгих лет жизни!!!
 
 https://github.com/baychi/OpenTinyRX/wiki/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F
 
