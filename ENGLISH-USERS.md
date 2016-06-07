@@ -6,7 +6,7 @@ Open project for Flytron openLRS M2, Orange LRS, LRS Expert (2nd generation), Ha
 
 Supported modules (TX_BOARD_TYPE comment / uncomment in config.h):
 
-Expert Tiny LRS (Atmega168/328, RFM23BP) (type 1); Open/Orange LRS RX module V2 в режиме TX: (PPM/s.bus on 4 channel, button on 2-nd. Atmega328, RFM22B) (type 2); Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) (type 3); Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) modified for recived PPM/s.bus through input ICP1 (type 23). About mod. http://forum.rcdesign.ru/f90/thread341906-20.html#post4942789; HawkEyeLRS (KHA, IZI LRS, ChipLRS TX module (Atmega328, RFM23BP) (type 4); Expert 2G TX Module (Atmega328, RFM22B+PA) (type 5); Hawk Eye UHF Deluxe (Atmega32u4, USB, RFM23BP) (type 6).
+Expert Tiny LRS (Atmega168/328, RFM23BP) (type 1); Open/Orange LRS RX module V2 TX mode: (PPM/s.bus on 4 channel, button on 2-nd. Atmega328, RFM22B) (type 2); Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) (type 3); Open/Orange LRS TX module V2 (Atmega328, RFM22B) or V3 (Atmega328, RFM23BP) modified for recived PPM/s.bus through input ICP1 (type 23). About mod. http://forum.rcdesign.ru/f90/thread341906-20.html#post4942789; HawkEyeLRS (KHA, IZI LRS, ChipLRS TX module (Atmega328, RFM23BP) (type 4); Expert 2G TX Module (Atmega328, RFM22B+PA) (type 5); Hawk Eye UHF Deluxe (Atmega32u4, USB, RFM23BP) (type 6).
 
 PPM and **SBUS**
 
