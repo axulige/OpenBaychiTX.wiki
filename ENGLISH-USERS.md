@@ -2,7 +2,7 @@
 
 Welcome to the OpenBaychiTX wiki!
 
-Open project for Flytron openLRS M2, Orange LRS, LRS Expert (2nd generation), HawkEye, openLRSngTX ('KHA' or DIY based on ngTX schematics), Izi LRS, ChipLRS. Original progect https://github.com/baychi/OpenExpertTX
+Open project for Flytron openLRS M2, Orange LRS, LRS Expert (2nd generation), HawkEye, openLRSngTX ('KHA' or DIY based on ngTX schematics), Izi LRS, ChipLRS. Original project https://github.com/baychi/OpenExpertTX
 
 Supported modules (TX_BOARD_TYPE comment / uncomment in config.h):
 
