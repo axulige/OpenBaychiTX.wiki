@@ -72,7 +72,7 @@ Fxxx (xxx - number of frequency channel (it's no Trasmitter channels) alow to te
 
 ** LED and Buttn**
 
-If module and proram are OK, LED blinking according with power level ( f.e. register 19=0, register 22=0 - LED blinking 3 times per second; 19=0, 22= 7 - LED blinking 10 times per second!!!). If LED not blinking - module not transmit or you come to MENU.
+If module and program are OK, LED blinking according with power level ( f.e. register 19=0, register 22=0 - LED blinking 3 times per second; 19=0, 22= 7 - LED blinking 10 times per second!!!). If LED not blinking - module not transmit or you come to MENU.
 
 Steady LED blinking just after swich ON of transmitter - mean issue of program or settings!!! You must connect to computer and check settings. Or reflash transmitter.
 
