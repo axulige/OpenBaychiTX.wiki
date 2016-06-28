@@ -8,6 +8,10 @@ Download firmware:
 
 **RX module** - https://github.com/baychi/OpenTinyRX
 
+Push "Download ZIP"
+
+![](https://github.com/axulige/Pictures/blob/master/Baychi11.jpg)
+
 **Open Configurator.**
 
 Select the COM port from the menu. (Click Disconnect if the Configurator has auto-connected).
@@ -20,8 +24,12 @@ Than click "Module type" and click **LOAD CUSTOM FIRMWARE**
 
 ![](https://github.com/axulige/Pictures/blob/master/Flash2.jpg)
 
+When you push LOAD CUSTOM FIRMWARE , find necessery firmware 
 
+ \OpenExpertTX-master\hex for Transmitter (HawkEye, Izi LRS, ChipLRS) "oetx27hetx328.hex" . For transmitter OrangRX (from Hobbyking) use"oetx27ortx328.hex". ( read  readme.txt in folder OpenExpertTX-master).
 
-Select whether or not to erase eeprom. It is always recommended to leave this enabled unless you know what you’re doing.
+![](https://github.com/axulige/Pictures/blob/master/33.jpg)
 
-Click the Flash Firmware button. If the flashing was unsuccessful, check to make sure the correct COM-port is selected, the pins have been connected properly (you may have to swap TX and RX, depending on your USB-serial adapter), the LEDs on the receiver are off for the duration of the flashing (indicating that the device is indeed being flashed), and that the device being flashed is being powered properly. Some 1-watt transmitters draw more power than a USB port can give; in this case the transmitter must be powered by a battery while flashing.
+Select erase eeprom. It is always recommended to leave this enabled unless you know what you’re doing.
+
+Click the **Flash Firmware button**. If the flashing was unsuccessful, check to make sure the correct COM-port is selected, the pins have been connected properly (you may have to swap TX and RX, depending on your USB-serial adapter), the LEDs on the receiver are off for the duration of the flashing (indicating that the device is indeed being flashed), and that the device being flashed is being powered properly. Some 1-watt transmitters draw more power than a USB port can give; in this case the transmitter must be powered by a battery while flashing.
