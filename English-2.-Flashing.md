@@ -31,3 +31,21 @@ When you push LOAD CUSTOM FIRMWARE , find necessery firmware in downloaded (unzi
 Select erase eeprom. It is always recommended to leave this enabled unless you know what you’re doing.
 
 Click the **Flash Firmware button**. If the flashing was unsuccessful, check to make sure the correct COM-port is selected, the pins have been connected properly (you may have to swap TX and RX, depending on your USB-serial adapter), the LEDs on the receiver are off for the duration of the flashing (indicating that the device is indeed being flashed), and that the device being flashed is being powered properly. Some 1-watt transmitters draw more power than a USB port can give; in this case the transmitter must be powered by a battery while flashing.
+
+For receiver make the same!
+
+Download RX firmware https://github.com/baychi/OpenTinyRX
+
+UNZIP folder.
+
+Сhoose "**oerx213orange328.hex**". It's for Flytron v2 / OrangeRX / Hawkeye blue / Chiplrs 
+
+Receivers DTFUHF are not supported!!!!!
+
+Flash as Transmitter.
+
+![](https://github.com/axulige/Pictures/blob/master/6.jpg)
+
+If all right Receiver will blink two times and will LED off, now Receiver wating Transmitter!  When transmitter ON, blue (green) LED will  light ON (not blinking!, just shine)!!!
+
+Move to Adjust Transmitter! 
