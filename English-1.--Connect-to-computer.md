@@ -52,6 +52,10 @@ If drivers not instaled you will see:
 
 Install driver!!!
 
+CP2102: http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx
+
+FTDI: http://www.ftdichip.com/Drivers/VCP.htm 
+
 
 
 
