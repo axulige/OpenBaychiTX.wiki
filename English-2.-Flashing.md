@@ -24,9 +24,7 @@ Than click "Module type" and click **LOAD CUSTOM FIRMWARE**
 
 ![](https://github.com/axulige/Pictures/blob/master/Flash2.jpg)
 
-When you push LOAD CUSTOM FIRMWARE , find necessery firmware 
-
- \OpenExpertTX-master\hex for Transmitter (HawkEye, Izi LRS, ChipLRS) "oetx27hetx328.hex" . For transmitter OrangRX (from Hobbyking) use"oetx27ortx328.hex". ( read  readme.txt in folder OpenExpertTX-master).
+When you push LOAD CUSTOM FIRMWARE , find necessery firmware in downloaded (unzip) folder  \OpenExpertTX-master\hex for Transmitter (HawkEye, Izi LRS, ChipLRS) "oetx27hetx328.hex" . For transmitter OrangRX (from Hobbyking) use"oetx27ortx328.hex". ( for other transmitter read  readme.txt in folder OpenExpertTX-master).
 
 ![](https://github.com/axulige/Pictures/blob/master/33.jpg)
 
