@@ -38,7 +38,7 @@ Connect USB port to computer!
 
 ![](https://github.com/axulige/Pictures/blob/master/RX.UART.jpg)
 
-**Connect DTR (to RESET), TX, RX, GND and +3.3 VOLT** DO NOT USE +5 pin from USB-adapter (cut it out).
+**Connect DTR (to RESET), TX, RX, GND and +3.3 VOLT** DO NOT USE +5 pin from USB-adapter.
 
 Connect USB-adapter to computer!
 
